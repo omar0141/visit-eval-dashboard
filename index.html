@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>تقارير تقييم المراكز</title>
+  <link rel="icon" href="glc_mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.2.5/dist/css/tabulator.min.css">
+  <link rel="stylesheet" href="style.css?v=30bedc7">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.2.5/dist/js/tabulator.min.js"></script>
+  <script src="config.js?v=30bedc7"></script>
+</head>
+<body>
+  <!-- Icon set (Lucide paths, 1.75 stroke) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><path d="M3 7V5c0-1.1.9-2 2-2h2"/><path d="M17 3h2c1.1 0 2 .9 2 2v2"/><path d="M21 17v2c0 1.1-.9 2-2 2h-2"/><path d="M7 21H5c-1.1 0-2-.9-2-2v-2"/><rect width="7" height="5" x="7" y="7" rx="1"/><rect width="7" height="5" x="10" y="12" rx="1"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></symbol>
+    <symbol id="i-filter-off" viewBox="0 0 24 24"><path d="M12.531 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14v6a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341l.427-.473"/><path d="m16.5 3.5 5 5"/><path d="m21.5 3.5-5 5"/></symbol>
+  </svg>
+
+  <!-- Sign-in -->
+  <main id="login" class="login" hidden>
+    <form id="loginForm" class="login-card" autocomplete="on">
+      <img src="glc_mark.png" alt="GLC" width="52" height="52">
+      <h1>تقارير تقييم مراكز التلوين</h1>
+      <p class="muted">ادخل بحساب لوحة التقارير لعرض تقييمات المندوبين.</p>
+      <label class="field">اسم المستخدم<input id="email" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr"></label>
+      <label class="field">كلمة المرور<input id="password" type="password" required autocomplete="current-password" dir="ltr"></label>
+      <p id="loginError" class="error" role="alert"></p>
+      <button class="btn primary lg" type="submit">تسجيل الدخول</button>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img src="glc_mark.png" alt="GLC" width="36" height="36">
+        <div>
+          <h1>تقييمات مراكز التلوين</h1>
+          <p class="sub" id="syncInfo">جاري التحميل…</p>
+        </div>
+      </div>
+      <nav class="months" id="months" aria-label="الشهر"></nav>
+      <div class="actions">
+        <button class="icon-btn" id="refreshBtn" type="button" title="تحديث البيانات" aria-label="تحديث البيانات"><svg><use href="#i-refresh"/></svg></button>
+        <button class="btn primary" id="exportBtn" type="button" title="تصدير Excel" aria-label="تصدير Excel"><svg><use href="#i-download"/></svg><span>تصدير Excel</span></button>
+        <button class="icon-btn" id="logoutBtn" type="button" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg><use href="#i-logout"/></svg></button>
+      </div>
+    </header>
+
+    <div class="viewbar">
+      <nav class="viewtabs" role="tablist" aria-label="الصفحات">
+        <button role="tab" id="tabOverview" aria-selected="true" aria-controls="viewOverview"><svg><use href="#i-dashboard"/></svg>نظرة عامة</button>
+        <button role="tab" id="tabGrid" aria-selected="false" aria-controls="viewGrid"><svg><use href="#i-table"/></svg>جدول التقييمات<span class="count" id="gridCount"></span></button>
+      </nav>
+      <p class="view-hint" id="pageSub"></p>
+    </div>
+
+    <div class="activebar" id="activebar" aria-live="polite"></div>
+
+    <!-- Overview -->
+    <section id="viewOverview" role="tabpanel" aria-labelledby="tabOverview">
+      <div class="ribbon" id="ribbon"></div>
+
+      <div class="board" id="board"></div>
+
+      <div class="split">
+        <article class="panel">
+          <header><h2>حسب المندوب</h2><span class="hint">عدد التقييمات · متوسط الملاحظات</span></header>
+          <div class="rank" id="byRep"></div>
+        </article>
+        <article class="panel">
+          <header><h2>حسب المحافظة</h2><span class="hint">عدد التقييمات · متوسط الملاحظات</span></header>
+          <div class="rank" id="byGov"></div>
+        </article>
+        <article class="panel">
+          <header><h2>حسب الشهر</h2><span class="hint">عدد التقييمات</span></header>
+          <div class="columns" id="byMonth"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <header><h2>المراكز الأكثر ملاحظات</h2><span class="hint">اضغط على مركز لفتحه في الجدول</span></header>
+        <ol class="worst" id="worst"></ol>
+      </article>
+    </section>
+
+    <!-- Grid -->
+    <section id="viewGrid" role="tabpanel" aria-labelledby="tabGrid" hidden>
+      <div class="gridbar">
+        <div class="seg" role="group" aria-label="تجميع الصفوف">
+          <span class="seg-label"><svg><use href="#i-group"/></svg>تجميع حسب</span>
+          <button type="button" data-group="" aria-pressed="true"><svg><use href="#i-rows"/></svg>بدون</button>
+          <button type="button" data-group="governorate" aria-pressed="false"><svg><use href="#i-pin"/></svg>المحافظة</button>
+          <button type="button" data-group="region" aria-pressed="false"><svg><use href="#i-map"/></svg>المنطقة</button>
+          <button type="button" data-group="evaluator_name" aria-pressed="false"><svg><use href="#i-user"/></svg>المندوب</button>
+          <button type="button" data-group="period" aria-pressed="false"><svg><use href="#i-calendar"/></svg>الشهر</button>
+        </div>
+        <div class="gridbar-end">
+          <div class="grp-acts" id="grpActs" hidden>
+            <button class="btn sm" id="expandAll" type="button" title="فتح كل المجموعات"><svg><use href="#i-expand"/></svg>فتح الكل</button>
+            <button class="btn sm" id="collapseAll" type="button" title="طي كل المجموعات"><svg><use href="#i-collapse"/></svg>طي الكل</button>
+          </div>
+          <div class="popover-wrap">
+            <button class="btn" id="colsBtn" type="button" aria-expanded="false" aria-controls="colsPanel"><svg><use href="#i-columns"/></svg>الأعمدة</button>
+            <div class="popover" id="colsPanel" hidden>
+              <p class="pop-title">الأعمدة الظاهرة</p>
+              <p class="pop-hint">اسحب عنوان أي عمود في الجدول لتغيير ترتيبه.</p>
+              <ul id="colsList"></ul>
+              <button class="btn ghost sm" id="colsReset" type="button">إعادة الترتيب والأعمدة الافتراضية</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="grid"></div>
+    </section>
+  </div>
+
+  <!-- Column filter popover (one shared instance) -->
+  <div class="fpop" id="fpop" role="dialog" aria-modal="false" hidden>
+    <div class="fpop-head">
+      <p class="fpop-title" id="fpopTitle"></p>
+      <div class="fpop-search">
+        <svg><use href="#i-search"/></svg>
+        <input id="fpopInput" type="text" autocomplete="off" placeholder="ابحث أو اكتب قيمة جديدة" role="combobox" aria-expanded="true" aria-controls="fpopList">
+      </div>
+      <div class="fpop-sel" id="fpopSel"></div>
+    </div>
+    <ul class="fpop-list" id="fpopList" role="listbox" aria-multiselectable="true"></ul>
+    <div class="fpop-foot">
+      <button class="btn ghost sm" id="fpopClear" type="button">مسح</button>
+      <span class="fpop-count" id="fpopCount"></span>
+      <button class="btn primary sm" id="fpopDone" type="button">تم</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=30bedc7"></script>
+</body>
+</html>
